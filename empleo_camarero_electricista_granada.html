@@ -278,8 +278,8 @@
     </div>
     <div class="letter-contact">
       <p>Granada, España</p>
-      <p>TODO: tu teléfono</p>
-      <p>TODO: tu email</p>
+      <p>+34 662 586 119</p>
+      <p>ignaciomurillomatilla@gmail.com</p>
     </div>
   </div>
   <p class="letter-date" id="printLetterDate"></p>
@@ -322,17 +322,29 @@ const INITIAL_DATA = {
 let DATA = INITIAL_DATA;
 let DATA_META = { generatedAt: null, source: 'embedded' };
 
-// TODO(Ignacio): rellenar con datos reales antes de usar las cartas/emails generados.
-// Los de Antonio eran los suyos (20 años de oficio) — copiarlos tal cual falsearia tu candidatura.
+// Datos reales extraidos del CV de Ignacio (CV-Electricista-ESP.pdf, 2026-09-08).
+// Dos perfiles distintos porque son dos trayectorias reales, no una sola: 14 anos de
+// hosteleria (Maitre/Encargado General) frente a formacion de electricista sin
+// experiencia laboral aun (Instalador Certificado BT pendiente de examen). Mezclarlos
+// en un unico "aniosExperiencia" falsearia una de las dos candidaturas.
 const ANTONIO = {
   nombre: "Ignacio Murillo Matilla",
-  telefono: "TODO: tu teléfono de contacto",
-  email: "TODO: tu email de candidaturas",
+  telefono: "+34 662 586 119",
+  email: "ignaciomurillomatilla@gmail.com",
   ubicacion: "Granada, España",
-  carnet: "TODO: carnets que tengas (B1, manipulador alimentos, etc.)",
-  perfil: "TODO: cómo te describes — p.ej. 'camarero con experiencia en eventos' / 'técnico electricista junior'",
-  aniosExperiencia: "TODO: años de experiencia reales en camarero y/o electricidad",
-  habilidades: ["TODO: sustituir por tus habilidades reales (hostelería y/o electricidad)"]
+  carnet: "B1",
+  perfiles: {
+    hotel: {
+      perfil: "profesional de hostelería, ex Maître y Encargado General en varios restaurantes del Grupo Moga (Menorca y Valladolid)",
+      aniosExperiencia: "14 años",
+      habilidades: ["dirección de sala", "gestión de equipos de hostelería", "atención al cliente en restauración", "organización de eventos y banquetes", "manejo de sistemas de pedido y robots de servicio (Pudu)"]
+    },
+    mantenimiento: {
+      perfil: "electricista en formación, con base técnica sólida en el REBT y herramientas de diseño/simulación de instalaciones",
+      aniosExperiencia: "sin experiencia laboral en el sector aún — formación intensiva desde 2025",
+      habilidades: ["Reglamento Electrotécnico de Baja Tensión (REBT)", "simulación de instalaciones eléctricas (CADE_SIMU, PVSOL, PVGIS)", "instalaciones solares fotovoltaicas", "automatización y control industrial (LOGO! Siemens)", "PRL 20h, incluida la modalidad de trabajos en altura"]
+    }
+  }
 };
 
 function escapeHtml(str) {
@@ -431,19 +443,18 @@ function mencionaCertRegulada(requisitos) {
 }
 
 function generateCoverLetter({ empresa, sector, puesto, requisitos }) {
+  const P = sector === 'hotel' ? ANTONIO.perfiles.hotel : ANTONIO.perfiles.mantenimiento;
   const saludo = `Estimado equipo de Recursos Humanos de ${empresa},`;
 
   const intro = puesto
     ? `Me dirijo a ustedes con el interés de optar a la vacante de "${puesto}" en ${empresa}, cuya oferta he tenido ocasión de consultar recientemente.`
     : `Me dirijo a ustedes para presentar mi candidatura espontánea a posibles vacantes en ${empresa}.`;
 
-  // TODO(Ignacio): esta trayectoria es un placeholder generico. Sustituir por tu
-  // experiencia real (anos, empresas, tareas concretas) antes de enviar nada.
-  const trayectoria = `Me llamo ${ANTONIO.nombre}, ${ANTONIO.perfil} con ${ANTONIO.aniosExperiencia} de experiencia en ${ANTONIO.habilidades.slice(0, -1).join(', ')} y ${ANTONIO.habilidades.slice(-1)}.`;
+  const trayectoria = `Me llamo ${ANTONIO.nombre}, ${P.perfil}, con ${P.aniosExperiencia} en ${P.habilidades.slice(0, -1).join(', ')} y ${P.habilidades.slice(-1)}.`;
 
   const sectorParrafo = sector === 'hotel'
-    ? `Tengo disponibilidad inmediata para trabajar como extra en servicios de hostelería —eventos, banquetes y refuerzo de sala— y creo que mi perfil encaja con las necesidades puntuales de personal de ${empresa}.`
-    : `Cuento con la titulación en electricidad que suelen exigir estas vacantes junior, y busco una primera/segunda oportunidad para desarrollarme como electricista en un entorno como el de ${empresa}.`;
+    ? `Tengo disponibilidad inmediata para trabajar como extra en servicios de hostelería —eventos, banquetes y refuerzo de sala— y creo que mi experiencia dirigiendo sala y equipos encaja con las necesidades puntuales de personal de ${empresa}.`
+    : `Vengo del sector de la hostelería y estoy reorientando mi carrera hacia la electricidad: tengo el "Instalador Certificado en Instalaciones de Baja Tensión, categoría Básica" en trámite (examen pendiente) y busco una primera oportunidad para desarrollarme como electricista junior en un entorno como el de ${empresa}.`;
 
   const requisitosParrafo = requisitos
     ? `He revisado con atención los requisitos de la oferta (${buildRequisitosResumen(requisitos)}) y considero que mi perfil responde a lo que buscan.`
@@ -515,20 +526,21 @@ window.addEventListener('afterprint', () => document.body.classList.remove('prin
 
 function generateEmail({ empresa, sector, puesto, requisitos, variant }) {
   const nombreCorto = ANTONIO.nombre;
+  const P = sector === 'hotel' ? ANTONIO.perfiles.hotel : ANTONIO.perfiles.mantenimiento;
   if (variant === 'oferta' && puesto) {
     const subject = `Candidatura – ${puesto} – ${nombreCorto}`;
     const reqLine = requisitos
-      ? ` He visto que la oferta requiere: ${buildRequisitosResumen(requisitos)}; considero que mi experiencia se ajusta a estas necesidades.`
+      ? ` He visto que la oferta requiere: ${buildRequisitosResumen(requisitos)}; considero que mi perfil se ajusta a estas necesidades.`
       : '';
     const certLine = mencionaCertRegulada(requisitos)
       ? ` Respecto a la titulación/certificación que menciona la oferta, indico mi situación real en el CV adjunto.`
       : '';
-    const body = `Buenos días,\n\nMe pongo en contacto con ustedes para presentar mi candidatura a la vacante de "${puesto}" en ${empresa}.\n\nSoy ${nombreCorto}, ${ANTONIO.perfil} con ${ANTONIO.aniosExperiencia} de experiencia en ${ANTONIO.habilidades.slice(0, 3).join(', ')}.${reqLine}${certLine}\n\nAdjunto mi CV y quedo a su disposición para una entrevista cuando les resulte conveniente.\n\nUn cordial saludo,\n${nombreCorto}\n${ANTONIO.telefono}\n${ANTONIO.email}`;
+    const body = `Buenos días,\n\nMe pongo en contacto con ustedes para presentar mi candidatura a la vacante de "${puesto}" en ${empresa}.\n\nSoy ${nombreCorto}, ${P.perfil}, con ${P.aniosExperiencia} en ${P.habilidades.slice(0, 3).join(', ')}.${reqLine}${certLine}\n\nAdjunto mi CV y quedo a su disposición para una entrevista cuando les resulte conveniente.\n\nUn cordial saludo,\n${nombreCorto}\n${ANTONIO.telefono}\n${ANTONIO.email}`;
     return { subject, body };
   }
 
   const subject = `Candidatura espontánea – ${sector === 'hotel' ? 'Extra de Camarero' : 'Electricista Junior'} – ${nombreCorto}`;
-  const body = `Buenos días,\n\nMe dirijo a ${empresa} para presentar mi candidatura espontánea, ante la posibilidad de que dispongan de alguna vacante de ${sector === 'hotel' ? 'extra de camarero' : 'electricista junior'} actualmente no publicada.\n\nSoy ${nombreCorto}, ${ANTONIO.perfil} con ${ANTONIO.aniosExperiencia} de experiencia en ${ANTONIO.habilidades.slice(0, -1).join(', ')} y ${ANTONIO.habilidades.slice(-1)}.\n\nAdjunto mi CV por si encajara con futuras necesidades de su equipo, y quedo a su disposición para cualquier consulta.\n\nUn cordial saludo,\n${nombreCorto}\n${ANTONIO.telefono}\n${ANTONIO.email}`;
+  const body = `Buenos días,\n\nMe dirijo a ${empresa} para presentar mi candidatura espontánea, ante la posibilidad de que dispongan de alguna vacante de ${sector === 'hotel' ? 'extra de camarero' : 'electricista junior'} actualmente no publicada.\n\nSoy ${nombreCorto}, ${P.perfil}, con ${P.aniosExperiencia} en ${P.habilidades.slice(0, -1).join(', ')} y ${P.habilidades.slice(-1)}.\n\nAdjunto mi CV por si encajara con futuras necesidades de su equipo, y quedo a su disposición para cualquier consulta.\n\nUn cordial saludo,\n${nombreCorto}\n${ANTONIO.telefono}\n${ANTONIO.email}`;
   return { subject, body };
 }
 
