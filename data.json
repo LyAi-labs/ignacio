@@ -1,0 +1,325 @@
+{
+  "meta": {
+    "generatedAt": "2026-09-08T18:58:17.125Z",
+    "source": "manual",
+    "note": "Generado manualmente por Claude Code para Ignacio Murillo Matilla (extra de camarero + electricista junior titulado, Granada). Mantener sincronizado con INITIAL_DATA del HTML."
+  },
+  "hoteles": [
+    {
+      "empresa": "Pacto ETT",
+      "hoteles": "Refuerzo/extra en hoteles 4-5* de Granada capital",
+      "canal": [
+        {
+          "label": "JobToday",
+          "url": "https://jobtoday.com/es/trabajos-camarero-extra/granada"
+        },
+        {
+          "label": "Jooble (oferta)",
+          "url": "https://es.jooble.org/jdp/-8444364658193407101"
+        }
+      ],
+      "email": "",
+      "nota": "ETT — asigna extras a distintos hoteles según demanda puntual (eventos, banquetes)",
+      "contacto": "—",
+      "ofertaMatch": [
+        {
+          "label": "Ver Oferta: Ayudante Camarero/a Extra Hotel 4-5*",
+          "url": "https://jobtoday.com/es/trabajos-camarero-extra/granada",
+          "puesto": "Ayudante de Camarero/a (Extra)",
+          "requisitos": "Experiencia previa como ayudante de camarero, preferible en hoteles; valorable experiencia en eventos (bodas, bautizos, comuniones); disponibilidad inmediata"
+        }
+      ]
+    },
+    {
+      "empresa": "JOB TODAY (agregador)",
+      "hoteles": "Listado agregado de vacantes de camarero/extra en Granada capital y área metropolitana",
+      "canal": [
+        {
+          "label": "Camarero",
+          "url": "https://jobtoday.com/es/trabajos-camarero/granada"
+        },
+        {
+          "label": "Camarero Extra",
+          "url": "https://jobtoday.com/es/trabajos-camarero-extra/granada"
+        },
+        {
+          "label": "Camareros",
+          "url": "https://jobtoday.com/es/trabajos-camareros/granada"
+        }
+      ],
+      "email": "",
+      "nota": "No es un empleador — agrega ofertas de decenas de bares/restaurantes/hoteles, conviene revisar semanalmente",
+      "contacto": "—"
+    },
+    {
+      "empresa": "InfoJobs (agregador)",
+      "hoteles": "Ofertas de camarero/a en Granada capital y provincia",
+      "canal": [
+        {
+          "label": "Camarero",
+          "url": "https://www.infojobs.net/ofertas-trabajo/granada/granada/camarero"
+        },
+        {
+          "label": "Camareros",
+          "url": "https://www.infojobs.net/ofertas-trabajo/granada/camareros,"
+        },
+        {
+          "label": "Camarero hotel",
+          "url": "https://www.infojobs.net/ofertas-trabajo/granada/camarero-hotel"
+        }
+      ],
+      "email": "",
+      "nota": "Filtrar por 'extra'/'fijo discontinuo' en el buscador",
+      "contacto": "—"
+    },
+    {
+      "empresa": "Turijobs (agregador especializado hostelería)",
+      "hoteles": "Ofertas de camarero en hoteles/restauración de Granada",
+      "canal": [
+        {
+          "label": "Camarero Granada",
+          "url": "https://www.turijobs.com/es-es/ofertas-trabajo/camarero/granada"
+        }
+      ],
+      "email": "",
+      "nota": "Portal específico del sector turístico/hostelero — crear alerta por palabra clave 'extra'",
+      "contacto": "—"
+    },
+    {
+      "empresa": "Barceló Hotel Group",
+      "hoteles": "Barceló Granada Congress",
+      "canal": [
+        {
+          "label": "Trabaja con nosotros",
+          "url": "https://www.barcelogrupo.com/trabaja-con-nosotros/"
+        },
+        {
+          "label": "InfoJobs",
+          "url": "https://barcelo.ofertas-trabajo.infojobs.net/"
+        }
+      ],
+      "email": "granadacongress.res@barcelo.com",
+      "nota": "(reservas/contacto general, preguntar por RRHH/eventos)",
+      "contacto": "+34 958 187 600 · C. Maestro Montero, 12, Ronda, 18004 Granada"
+    },
+    {
+      "empresa": "Vincci Hoteles",
+      "hoteles": "Vincci Albayzín 4* (Granada centro)",
+      "canal": [
+        {
+          "label": "InfoJobs",
+          "url": "https://vinccihoteles.ofertas-trabajo.infojobs.net/"
+        },
+        {
+          "label": "LinkedIn",
+          "url": "https://es.linkedin.com/showcase/empleo-vincci-hoteles"
+        }
+      ],
+      "email": "",
+      "nota": "Contacto RRHH vía formulario web",
+      "contacto": "(+34) 958 001 920 · Carrera de la Virgen, 48, 18005 Granada"
+    },
+    {
+      "empresa": "Senator Hotels & Resorts",
+      "hoteles": "Hoteles en Costa de Granada",
+      "canal": [
+        {
+          "label": "Portal propio",
+          "url": "https://empleo.senatorhr.com/jobs"
+        }
+      ],
+      "email": "reservas@senatorhr.com",
+      "nota": "(contacto general)",
+      "contacto": "950 335 335"
+    },
+    {
+      "empresa": "deLuna Hotels",
+      "hoteles": "Gran Hotel Luna de Granada, Boutique Hotel Luna Granada Centro, Apartamentos Luna Suites",
+      "canal": [
+        {
+          "label": "Turijobs",
+          "url": "https://www.turijobs.com/es-es/empresa/deluna-hotels"
+        },
+        {
+          "label": "Trabaja con nosotros",
+          "url": "https://www.delunahotels.com/en/delunahotels/work-with-us"
+        }
+      ],
+      "email": "rrhh@delunahotels.com",
+      "nota": "",
+      "contacto": "+34 958 089 920 · C/ Arabial 83, 18004 Granada"
+    },
+    {
+      "empresa": "Hospes Hotels",
+      "hoteles": "Hospes Palacio de los Patos (5* GL) — eventos y banquetes frecuentes",
+      "canal": [
+        {
+          "label": "Sitio web",
+          "url": "https://www.hospes.com/en/palacio-patos/"
+        }
+      ],
+      "email": "palaciopatos@hospes.com",
+      "nota": "(contacto general del hotel, preguntar por RRHH/eventos)",
+      "contacto": "+34 958 535 790 · C/ Solarillo de Gracia 1, 18002 Granada"
+    }
+  ],
+  "mantenimiento": [
+    {
+      "empresa": "InfoJobs (agregador)",
+      "especialidad": "Ofertas de electricidad/electricista en Granada y provincia",
+      "portal": [
+        {
+          "label": "Electricidad Granada",
+          "url": "https://www.infojobs.net/ofertas-trabajo/granada/electricidad"
+        },
+        {
+          "label": "Oferta ejemplo: Electricista",
+          "url": "https://www.infojobs.net/granada/electricista/of-i9613d98c5b4cefb3ffa9fd691db665"
+        }
+      ],
+      "email": "",
+      "nota": "Filtrar por 'sin experiencia'/'junior'/'oficial 2ª' — la mayoría piden FP Grado Medio en Electricidad",
+      "delegacion": "Granada capital y provincia"
+    },
+    {
+      "empresa": "Indeed (agregador)",
+      "especialidad": "Ofertas de electricidad en Granada provincia",
+      "portal": [
+        {
+          "label": "Electricidad",
+          "url": "https://es.indeed.com/q-electricidad-l-granada-provincia-empleos.html"
+        },
+        {
+          "label": "Electricista",
+          "url": "https://es.indeed.com/q-electricista-l-granada,-granada-provincia-empleos.html"
+        }
+      ],
+      "email": "",
+      "nota": "Crear alerta diaria por 'electricista junior' + 'Granada'",
+      "delegacion": "Granada capital y provincia"
+    },
+    {
+      "empresa": "Jooble (agregador)",
+      "especialidad": "Bolsa agregada de ofertas de electricista en Granada (cientos de anuncios)",
+      "portal": [
+        {
+          "label": "Electricista Granada",
+          "url": "https://es.jooble.org/trabajo-electricista/Granada"
+        }
+      ],
+      "email": "",
+      "nota": "Volumen alto — revisar con frecuencia, muchas son de ETTs/instaladoras pequeñas",
+      "delegacion": "Granada capital y provincia"
+    },
+    {
+      "empresa": "Milanuncios (agregador)",
+      "especialidad": "Ofertas de electricista publicadas directamente por instaladoras pequeñas/autónomos",
+      "portal": [
+        {
+          "label": "Electricista Granada",
+          "url": "https://www.milanuncios.com/ofertas-de-empleo-en-granada/electricista.htm"
+        }
+      ],
+      "email": "",
+      "nota": "Buen canal para instaladoras pequeñas que no pasan por los grandes portales",
+      "delegacion": "Granada capital y provincia"
+    },
+    {
+      "empresa": "ILUNION Mantenimiento Integral",
+      "especialidad": "Mantenimiento integral multitécnico, climatización, electricidad — suele tener bolsa para perfiles junior",
+      "portal": [
+        {
+          "label": "Sitio web",
+          "url": "https://mantenimiento.ilunion.com/"
+        },
+        {
+          "label": "Sedes",
+          "url": "https://ilunion.com/es/contacto/sedes/buscador?provincia=80&sector=All"
+        }
+      ],
+      "email": "",
+      "nota": "Contacto vía formulario web (sin email directo publicado); centro especial de empleo, valora positivamente perfiles junior",
+      "delegacion": "C/ Motril, Edificio Monte Alayos, 1ª Planta, Pol. Ind. Juncaril, 18220 Albolote (Granada) · Tel. 958 26 02 51"
+    },
+    {
+      "empresa": "Eiffage Energía",
+      "especialidad": "Infraestructura eléctrica, instalaciones, mantenimiento, renovables — bolsa de aprendices/junior",
+      "portal": [
+        {
+          "label": "InfoJobs",
+          "url": "https://www.infojobs.net/ofertas-trabajo/empresa-eiffage-energia"
+        },
+        {
+          "label": "JobToday",
+          "url": "https://jobtoday.com/es/trabajos-eiffage/granada"
+        }
+      ],
+      "email": "",
+      "nota": "",
+      "delegacion": "Delegación en la provincia (+65 delegaciones a nivel nacional)"
+    },
+    {
+      "empresa": "Elecnor",
+      "especialidad": "Infraestructuras eléctricas, mantenimiento industrial — programas de incorporación para FP recién titulados",
+      "portal": [
+        {
+          "label": "Contacto",
+          "url": "https://www.grupoelecnor.com/contacto-en"
+        }
+      ],
+      "email": "",
+      "nota": "",
+      "delegacion": "Delegación Mantenimiento y Reformas Andalucía Occidental (Aerópolis, Sevilla) — cubre Granada"
+    }
+  ],
+  "ofertas": [
+    {
+      "puesto": "Ayudante de Camarero/a (Extra) Hotel 4-5*",
+      "empresa": "Pacto ETT (hoteles Granada capital)",
+      "fecha": "Activa (2026)",
+      "requisitos": "Experiencia previa como ayudante de camarero, preferible en hoteles; valorable 2 años en eventos (bodas, bautizos, comuniones); disponibilidad inmediata; salario según convenio hostelería Granada (12-13€/h bruto)",
+      "url": "https://jobtoday.com/es/trabajos-camarero-extra/granada",
+      "sector": "hotel"
+    },
+    {
+      "puesto": "Camarero/a de Pisos Hotel 4* (Extra)",
+      "empresa": "Pacto ETT (Granada)",
+      "fecha": "Activa (2026)",
+      "requisitos": "Extra por eventos/temporada alta, disponibilidad inmediata",
+      "url": "https://jobtoday.com/es/trabajo/camarero-a-de-pisos-hotel-4-extra--gbkbl0?locale=es",
+      "sector": "hotel"
+    },
+    {
+      "puesto": "Camarero/a (varias vacantes)",
+      "empresa": "Bares y restaurantes — Granada capital",
+      "fecha": "Activas (revisar semanalmente)",
+      "requisitos": "Contrato indefinido fijo discontinuo o extra puntual, según oferta",
+      "url": "https://www.infojobs.net/ofertas-trabajo/granada/granada/camarero",
+      "sector": "hotel"
+    },
+    {
+      "puesto": "Electricista / Oficial 2ª",
+      "empresa": "Empresas instaladoras — Granada capital y provincia",
+      "fecha": "Activa (2026)",
+      "requisitos": "FP Grado Medio/Superior en Electricidad o similar; PRL 20h en riesgo eléctrico valorable; poca experiencia aceptada si hay titulación",
+      "url": "https://www.infojobs.net/ofertas-trabajo/granada/electricidad",
+      "sector": "mantenimiento"
+    },
+    {
+      "puesto": "Ayudante de Electricista",
+      "empresa": "Instaladoras — Granada",
+      "fecha": "Activa (2026)",
+      "requisitos": "Interpretar planos, canalizar cableado, montar cuadros y conectar mecanismos; se valora titulación aunque sea sin experiencia",
+      "url": "https://es.jooble.org/trabajo-electricista/Granada",
+      "sector": "mantenimiento"
+    },
+    {
+      "puesto": "Electricista (varias vacantes)",
+      "empresa": "Instaladoras y autónomos — Granada provincia",
+      "fecha": "Activas (revisar semanalmente)",
+      "requisitos": "Ver requisitos por oferta — mayoría piden FP en electricidad, experiencia flexible",
+      "url": "https://es.indeed.com/q-electricista-l-granada,-granada-provincia-empleos.html",
+      "sector": "mantenimiento"
+    }
+  ]
+}

@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prospección Laboral: Camarero Extra y Electricista Junior en Granada</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+  ::-webkit-scrollbar { height: 8px; width: 8px; }
+  ::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+  th.sortable { cursor: pointer; user-select: none; }
+  th.sortable:hover { background-color: #1e293b; }
+  .sort-arrow { display: inline-block; width: 0.9em; opacity: 0.5; }
+  tr.hidden-row, .card-item.hidden-row { display: none; }
+  .copy-btn:active { transform: scale(0.95); }
+  .fade-in { animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  #printLetterArea { display: none; }
+  .email-variant-btn { background: #1e293b; color: #94a3b8; }
+  .email-variant-btn.active { background: #10b981; color: #052e1f; font-weight: 600; }
+  @media print {
+    @page { size: A4; margin: 20mm 18mm; }
+    body.printing-letter > *:not(#printLetterArea) { display: none !important; }
+    body.printing-letter #printLetterArea { display: block !important; }
+    body.printing-letter { background: #ffffff !important; }
+    #printLetterArea {
+      font-family: Georgia, 'Times New Roman', serif;
+      color: #111111;
+      max-width: 100%;
+    }
+    #printLetterArea .letter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid #111111;
+      padding-bottom: 12pt;
+      margin-bottom: 24pt;
+    }
+    #printLetterArea .letter-name { font-size: 20pt; font-weight: 700; letter-spacing: 0.5pt; margin: 0; }
+    #printLetterArea .letter-role { font-size: 10pt; color: #555555; text-transform: uppercase; letter-spacing: 1pt; margin: 2pt 0 0 0; }
+    #printLetterArea .letter-contact { text-align: right; font-size: 9.5pt; color: #333333; line-height: 1.5; }
+    #printLetterArea .letter-contact p { margin: 0; }
+    #printLetterArea .letter-date { font-size: 10pt; color: #333333; margin: 0 0 6pt 0; }
+    #printLetterArea .letter-to { font-size: 10.5pt; font-weight: 600; margin: 0 0 20pt 0; }
+    #printLetterArea .letter-body p { font-size: 11pt; line-height: 1.6; margin: 0 0 12pt 0; text-align: justify; }
+    #printLetterArea .letter-body p:last-child { white-space: pre-line; }
+  }
+</style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+
+<header class="border-b border-slate-800 bg-slate-900/70 backdrop-blur sticky top-0 z-20">
+  <div class="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+    <div>
+      <p class="text-xs uppercase tracking-widest text-amber-400 font-semibold">Prospección Laboral · Granada</p>
+      <h1 class="text-2xl md:text-3xl font-bold text-white mt-1">Hostelería (Extra) &amp; Electricidad (Junior)</h1>
+      <p class="text-slate-400 text-sm mt-1">Auditoría de mercado — hoteles/bares que contratan extras de camarero, empresas instaladoras eléctricas y vacantes activas en Granada</p>
+      <p class="text-xs text-slate-500 mt-1">Cartas de presentación y emails de candidatura generados automáticamente para <span class="text-slate-300 font-medium">Ignacio Murillo Matilla</span> a partir de su CV</p>
+    </div>
+    <div class="w-full md:w-96 flex flex-col gap-2">
+      <div class="relative">
+        <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+        <input id="globalSearch" type="text" placeholder="Buscar empresa, local, puesto, ciudad..."
+          class="w-full bg-slate-800 border border-slate-700 rounded-lg pl-9 pr-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-400/60 focus:border-amber-400/60">
+      </div>
+      <div class="flex items-center justify-between gap-2 text-xs text-slate-500">
+        <span id="lastUpdated">Datos incluidos en el archivo</span>
+        <button id="refreshBtn" class="inline-flex items-center gap-1.5 font-medium bg-slate-800 hover:bg-blue-600 text-slate-200 hover:text-white px-2.5 py-1.5 rounded-md border border-slate-700 hover:border-blue-500 transition-colors flex-shrink-0">
+          <svg id="refreshIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          Actualizar ofertas
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-6 py-8">
+
+  <!-- Metrics -->
+  <section class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 fade-in">
+      <p class="text-slate-400 text-xs uppercase tracking-wide">Bares / Hoteles</p>
+      <p class="text-3xl font-bold text-white mt-1"><span id="metricHoteles">0</span></p>
+      <p class="text-slate-500 text-xs mt-1">Locales que contratan extra de camarero</p>
+    </div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 fade-in">
+      <p class="text-slate-400 text-xs uppercase tracking-wide">Empresas de Electricidad</p>
+      <p class="text-3xl font-bold text-white mt-1"><span id="metricContratistas">0</span></p>
+      <p class="text-slate-500 text-xs mt-1">Instaladoras que contratan electricista junior</p>
+    </div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 fade-in">
+      <p class="text-slate-400 text-xs uppercase tracking-wide">Vacantes Activas</p>
+      <p class="text-3xl font-bold text-amber-400 mt-1"><span id="metricVacantes">0</span></p>
+      <p class="text-slate-500 text-xs mt-1">Ofertas de empleo detectadas</p>
+    </div>
+  </section>
+
+  <!-- Certifications insight -->
+  <section class="mb-10">
+    <div class="bg-gradient-to-br from-slate-900 to-slate-800 border border-slate-800 rounded-xl p-5 md:p-6">
+      <div class="flex items-start gap-3">
+        <span class="text-2xl flex-shrink-0">🎓</span>
+        <div>
+          <h3 class="text-white font-semibold text-sm">Lo más pedido en las ofertas (Granada, hostelería extra y electricidad junior)</h3>
+          <p class="text-slate-400 text-xs mt-1 leading-relaxed">
+            En camarero-extra, la disponibilidad inmediata y la experiencia en eventos pesan más que el papel. En electricidad, el grado de FP es el filtro de entrada — sin él, la mayoría de ofertas ni se abren.
+          </p>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <span class="inline-flex items-center gap-1.5 text-xs bg-teal-500/10 text-teal-300 border border-teal-500/30 px-2.5 py-1 rounded-full">🍽️ Carné manipulador de alimentos</span>
+            <span class="inline-flex items-center gap-1.5 text-xs bg-blue-500/10 text-blue-300 border border-blue-500/30 px-2.5 py-1 rounded-full">🎓 FP Grado Medio/Superior en Electricidad</span>
+            <span class="inline-flex items-center gap-1.5 text-xs bg-amber-500/10 text-amber-300 border border-amber-500/30 px-2.5 py-1 rounded-full">⚡ PRL 20h (riesgos eléctricos)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Hoteles (reutilizado para Hosteleria/Camarero Extra) -->
+  <section class="mb-12">
+    <div class="flex items-center gap-3 mb-3">
+      <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-500/15 text-blue-300 border border-blue-500/30">Hostelería · Extra</span>
+      <h2 class="text-lg font-semibold text-white">1. Hoteles, Bares y ETTs que contratan Extra de Camarero</h2>
+    </div>
+    <div class="hidden md:block overflow-x-auto rounded-xl border border-slate-800">
+      <table class="w-full text-sm" id="table-hoteles">
+        <thead class="bg-slate-900 text-slate-300">
+          <tr>
+            <th class="sortable px-4 py-3 text-left font-medium" data-type="text">Empresa / Cadena <span class="sort-arrow">↕</span></th>
+            <th class="sortable px-4 py-3 text-left font-medium" data-type="text">Locales en Granada <span class="sort-arrow">↕</span></th>
+            <th class="px-4 py-3 text-left font-medium">Canal de Empleo</th>
+            <th class="px-4 py-3 text-left font-medium">Candidatura</th>
+            <th class="px-4 py-3 text-left font-medium">Email RRHH / Contacto</th>
+            <th class="px-4 py-3 text-left font-medium">Teléfono / Dirección</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800 bg-slate-950"></tbody>
+      </table>
+    </div>
+    <div id="cards-hoteles" class="md:hidden space-y-3"></div>
+  </section>
+
+  <!-- Section 2: Mantenimiento (reutilizado para Electricidad Junior) -->
+  <section class="mb-12">
+    <div class="flex items-center gap-3 mb-3">
+      <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Electricidad · Junior</span>
+      <h2 class="text-lg font-semibold text-white">2. Empresas Instaladoras Eléctricas (Junior Titulado)</h2>
+    </div>
+    <div class="hidden md:block overflow-x-auto rounded-xl border border-slate-800">
+      <table class="w-full text-sm" id="table-mantenimiento">
+        <thead class="bg-slate-900 text-slate-300">
+          <tr>
+            <th class="sortable px-4 py-3 text-left font-medium" data-type="text">Empresa / Contrata <span class="sort-arrow">↕</span></th>
+            <th class="sortable px-4 py-3 text-left font-medium" data-type="text">Especialidad <span class="sort-arrow">↕</span></th>
+            <th class="px-4 py-3 text-left font-medium">Portal de Empleo</th>
+            <th class="px-4 py-3 text-left font-medium">Candidatura</th>
+            <th class="px-4 py-3 text-left font-medium">Email RRHH / Contacto</th>
+            <th class="px-4 py-3 text-left font-medium">Delegación en Granada</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800 bg-slate-950"></tbody>
+      </table>
+    </div>
+    <div id="cards-mantenimiento" class="md:hidden space-y-3"></div>
+  </section>
+
+  <!-- Section 3: Ofertas -->
+  <section class="mb-12">
+    <div class="flex items-center gap-3 mb-3">
+      <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">Vacantes</span>
+      <h2 class="text-lg font-semibold text-white">3. Ofertas de Empleo Activas</h2>
+    </div>
+    <div class="hidden md:block overflow-x-auto rounded-xl border border-slate-800">
+      <table class="w-full text-sm" id="table-ofertas">
+        <thead class="bg-slate-900 text-slate-300">
+          <tr>
+            <th class="sortable px-4 py-3 text-left font-medium" data-type="text">Puesto <span class="sort-arrow">↕</span></th>
+            <th class="sortable px-4 py-3 text-left font-medium" data-type="text">Empresa <span class="sort-arrow">↕</span></th>
+            <th class="sortable px-4 py-3 text-left font-medium" data-type="text">Fecha <span class="sort-arrow">↕</span></th>
+            <th class="px-4 py-3 text-left font-medium">Requisitos Clave</th>
+            <th class="px-4 py-3 text-left font-medium">Candidatura</th>
+            <th class="px-4 py-3 text-left font-medium">Oferta</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800 bg-slate-950"></tbody>
+      </table>
+    </div>
+    <div id="cards-ofertas" class="md:hidden space-y-3"></div>
+  </section>
+
+  <p id="noResults" class="hidden text-center text-slate-500 py-10">No se encontraron resultados para tu búsqueda.</p>
+
+  <footer class="border-t border-slate-800 pt-6 mt-4 text-xs text-slate-500 space-y-1">
+    <p>Documento generado mediante investigación web (portales de empleo y webs corporativas) — septiembre 2026. Verificar disponibilidad antes de aplicar.</p>
+    <p>Fuentes: Turijobs, InfoJobs, Indeed, Jooble, JobToday, Glassdoor, Jobijoba y portales corporativos de cada empresa.</p>
+  </footer>
+</main>
+
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-emerald-600 text-white text-sm px-4 py-2 rounded-lg shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50">Copiado al portapapeles</div>
+
+<div id="letterModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+  <div class="bg-slate-900 border border-slate-700 rounded-xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl">
+    <div class="flex items-start justify-between gap-4 px-5 py-4 border-b border-slate-800">
+      <div>
+        <p class="text-xs text-amber-400 uppercase tracking-wide font-semibold">Carta de presentación · Ignacio Murillo Matilla</p>
+        <h3 id="letterModalTitle" class="text-white font-semibold text-lg mt-0.5"></h3>
+      </div>
+      <button id="letterModalCloseX" class="text-slate-400 hover:text-white text-2xl leading-none flex-shrink-0" aria-label="Cerrar">&times;</button>
+    </div>
+    <div class="p-5 overflow-y-auto flex-1">
+      <p class="text-xs text-slate-500 mb-2">Puedes editar el texto antes de copiarlo o enviarlo.</p>
+      <textarea id="letterModalText" class="w-full h-96 bg-slate-950 border border-slate-700 rounded-lg p-4 text-sm text-slate-200 leading-relaxed resize-none focus:outline-none focus:ring-2 focus:ring-amber-400/50"></textarea>
+    </div>
+    <div class="flex items-center justify-end gap-2 px-5 py-4 border-t border-slate-800 flex-wrap">
+      <button id="letterModalPrint" class="inline-flex items-center gap-1.5 text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-4 py-2 rounded-lg transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a1 1 0 001-1v-4a1 1 0 00-1-1H9a1 1 0 00-1 1v4a1 1 0 001 1zM17 9V5a1 1 0 00-1-1H8a1 1 0 00-1 1v4"/></svg>
+        Imprimir / PDF
+      </button>
+      <button id="letterModalCopy" class="inline-flex items-center gap-1.5 text-sm font-medium bg-amber-500 hover:bg-amber-400 text-slate-900 px-4 py-2 rounded-lg transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+        Copiar carta
+      </button>
+      <button id="letterModalCloseBtn" class="text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 px-4 py-2 rounded-lg transition-colors">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<div id="emailModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+  <div class="bg-slate-900 border border-slate-700 rounded-xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl">
+    <div class="flex items-start justify-between gap-4 px-5 py-4 border-b border-slate-800">
+      <div>
+        <p class="text-xs text-emerald-400 uppercase tracking-wide font-semibold">Email de candidatura · Ignacio Murillo Matilla</p>
+        <h3 id="emailModalTitle" class="text-white font-semibold text-lg mt-0.5"></h3>
+      </div>
+      <button id="emailModalCloseX" class="text-slate-400 hover:text-white text-2xl leading-none flex-shrink-0" aria-label="Cerrar">&times;</button>
+    </div>
+    <div class="px-5 pt-4">
+      <div class="inline-flex rounded-lg border border-slate-700 overflow-hidden text-xs" id="emailVariantToggle">
+        <button data-variant="espontanea" class="email-variant-btn px-3 py-1.5 transition-colors">Candidatura espontánea</button>
+        <button data-variant="oferta" class="email-variant-btn px-3 py-1.5 border-l border-slate-700 transition-colors">Oferta concreta</button>
+      </div>
+      <p id="emailVariantHint" class="text-xs text-slate-500 mt-2"></p>
+    </div>
+    <div class="p-5 pt-3 overflow-y-auto flex-1 space-y-4">
+      <div>
+        <label class="text-xs text-slate-500 mb-1 block">Asunto</label>
+        <div class="flex items-center gap-2">
+          <input id="emailModalSubject" class="flex-1 bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-400/50">
+          <button id="emailModalCopySubject" class="text-slate-400 hover:text-emerald-400 transition-colors flex-shrink-0" title="Copiar asunto">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div>
+        <label class="text-xs text-slate-500 mb-1 block">Cuerpo del mensaje</label>
+        <textarea id="emailModalBody" class="w-full h-64 bg-slate-950 border border-slate-700 rounded-lg p-4 text-sm text-slate-200 leading-relaxed resize-none focus:outline-none focus:ring-2 focus:ring-emerald-400/50"></textarea>
+      </div>
+    </div>
+    <div class="flex items-center justify-end gap-2 px-5 py-4 border-t border-slate-800 flex-wrap">
+      <a id="emailModalMailto" href="#" class="inline-flex items-center gap-1.5 text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-4 py-2 rounded-lg transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        Abrir en mi correo
+      </a>
+      <button id="emailModalCopyBody" class="inline-flex items-center gap-1.5 text-sm font-medium bg-emerald-500 hover:bg-emerald-400 text-slate-900 px-4 py-2 rounded-lg transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+        Copiar cuerpo
+      </button>
+      <button id="emailModalCloseBtn" class="text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 px-4 py-2 rounded-lg transition-colors">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<div id="printLetterArea">
+  <div class="letter-header">
+    <div>
+      <p class="letter-name">Ignacio Murillo Matilla</p>
+      <p class="letter-role">Camarero Extra / Electricista Junior</p>
+    </div>
+    <div class="letter-contact">
+      <p>Granada, España</p>
+      <p>TODO: tu teléfono</p>
+      <p>TODO: tu email</p>
+    </div>
+  </div>
+  <p class="letter-date" id="printLetterDate"></p>
+  <p class="letter-to" id="printLetterTo"></p>
+  <div class="letter-body" id="printLetterBody"></div>
+</div>
+
+<script>
+const INITIAL_DATA = {
+  hoteles: [
+    { empresa: "Pacto ETT", hoteles: "Refuerzo/extra en hoteles 4-5* de Granada capital", canal: [{label:"JobToday", url:"https://jobtoday.com/es/trabajos-camarero-extra/granada"},{label:"Jooble (oferta)", url:"https://es.jooble.org/jdp/-8444364658193407101"}], email: "", nota: "ETT — asigna extras a distintos hoteles según demanda puntual (eventos, banquetes)", contacto: "—", ofertaMatch: [{label:"Ver Oferta: Ayudante Camarero/a Extra Hotel 4-5*", url:"https://jobtoday.com/es/trabajos-camarero-extra/granada", puesto:"Ayudante de Camarero/a (Extra)", requisitos:"Experiencia previa como ayudante de camarero, preferible en hoteles; valorable experiencia en eventos (bodas, bautizos, comuniones); disponibilidad inmediata"}] },
+    { empresa: "JOB TODAY (agregador)", hoteles: "Listado agregado de vacantes de camarero/extra en Granada capital y área metropolitana", canal: [{label:"Camarero", url:"https://jobtoday.com/es/trabajos-camarero/granada"},{label:"Camarero Extra", url:"https://jobtoday.com/es/trabajos-camarero-extra/granada"},{label:"Camareros", url:"https://jobtoday.com/es/trabajos-camareros/granada"}], email: "", nota: "No es un empleador — agrega ofertas de decenas de bares/restaurantes/hoteles, conviene revisar semanalmente", contacto: "—" },
+    { empresa: "InfoJobs (agregador)", hoteles: "Ofertas de camarero/a en Granada capital y provincia", canal: [{label:"Camarero", url:"https://www.infojobs.net/ofertas-trabajo/granada/granada/camarero"},{label:"Camareros", url:"https://www.infojobs.net/ofertas-trabajo/granada/camareros,"},{label:"Camarero hotel", url:"https://www.infojobs.net/ofertas-trabajo/granada/camarero-hotel"}], email: "", nota: "Filtrar por 'extra'/'fijo discontinuo' en el buscador", contacto: "—" },
+    { empresa: "Turijobs (agregador especializado hostelería)", hoteles: "Ofertas de camarero en hoteles/restauración de Granada", canal: [{label:"Camarero Granada", url:"https://www.turijobs.com/es-es/ofertas-trabajo/camarero/granada"}], email: "", nota: "Portal específico del sector turístico/hostelero — crear alerta por palabra clave 'extra'", contacto: "—" },
+    { empresa: "Barceló Hotel Group", hoteles: "Barceló Granada Congress", canal: [{label:"Trabaja con nosotros", url:"https://www.barcelogrupo.com/trabaja-con-nosotros/"},{label:"InfoJobs", url:"https://barcelo.ofertas-trabajo.infojobs.net/"}], email: "granadacongress.res@barcelo.com", nota: "(reservas/contacto general, preguntar por RRHH/eventos)", contacto: "+34 958 187 600 · C. Maestro Montero, 12, Ronda, 18004 Granada" },
+    { empresa: "Vincci Hoteles", hoteles: "Vincci Albayzín 4* (Granada centro)", canal: [{label:"InfoJobs", url:"https://vinccihoteles.ofertas-trabajo.infojobs.net/"},{label:"LinkedIn", url:"https://es.linkedin.com/showcase/empleo-vincci-hoteles"}], email: "", nota: "Contacto RRHH vía formulario web", contacto: "(+34) 958 001 920 · Carrera de la Virgen, 48, 18005 Granada" },
+    { empresa: "Senator Hotels & Resorts", hoteles: "Hoteles en Costa de Granada", canal: [{label:"Portal propio", url:"https://empleo.senatorhr.com/jobs"}], email: "reservas@senatorhr.com", nota: "(contacto general)", contacto: "950 335 335" },
+    { empresa: "deLuna Hotels", hoteles: "Gran Hotel Luna de Granada, Boutique Hotel Luna Granada Centro, Apartamentos Luna Suites", canal: [{label:"Turijobs", url:"https://www.turijobs.com/es-es/empresa/deluna-hotels"},{label:"Trabaja con nosotros", url:"https://www.delunahotels.com/en/delunahotels/work-with-us"}], email: "rrhh@delunahotels.com", nota: "", contacto: "+34 958 089 920 · C/ Arabial 83, 18004 Granada" },
+    { empresa: "Hospes Hotels", hoteles: "Hospes Palacio de los Patos (5* GL) — eventos y banquetes frecuentes", canal: [{label:"Sitio web", url:"https://www.hospes.com/en/palacio-patos/"}], email: "palaciopatos@hospes.com", nota: "(contacto general del hotel, preguntar por RRHH/eventos)", contacto: "+34 958 535 790 · C/ Solarillo de Gracia 1, 18002 Granada" }
+  ],
+  mantenimiento: [
+    { empresa: "InfoJobs (agregador)", especialidad: "Ofertas de electricidad/electricista en Granada y provincia", portal: [{label:"Electricidad Granada", url:"https://www.infojobs.net/ofertas-trabajo/granada/electricidad"},{label:"Oferta ejemplo: Electricista", url:"https://www.infojobs.net/granada/electricista/of-i9613d98c5b4cefb3ffa9fd691db665"}], email: "", nota: "Filtrar por 'sin experiencia'/'junior'/'oficial 2ª' — la mayoría piden FP Grado Medio en Electricidad", delegacion: "Granada capital y provincia" },
+    { empresa: "Indeed (agregador)", especialidad: "Ofertas de electricidad en Granada provincia", portal: [{label:"Electricidad", url:"https://es.indeed.com/q-electricidad-l-granada-provincia-empleos.html"},{label:"Electricista", url:"https://es.indeed.com/q-electricista-l-granada,-granada-provincia-empleos.html"}], email: "", nota: "Crear alerta diaria por 'electricista junior' + 'Granada'", delegacion: "Granada capital y provincia" },
+    { empresa: "Jooble (agregador)", especialidad: "Bolsa agregada de ofertas de electricista en Granada (cientos de anuncios)", portal: [{label:"Electricista Granada", url:"https://es.jooble.org/trabajo-electricista/Granada"}], email: "", nota: "Volumen alto — revisar con frecuencia, muchas son de ETTs/instaladoras pequeñas", delegacion: "Granada capital y provincia" },
+    { empresa: "Milanuncios (agregador)", especialidad: "Ofertas de electricista publicadas directamente por instaladoras pequeñas/autónomos", portal: [{label:"Electricista Granada", url:"https://www.milanuncios.com/ofertas-de-empleo-en-granada/electricista.htm"}], email: "", nota: "Buen canal para instaladoras pequeñas que no pasan por los grandes portales", delegacion: "Granada capital y provincia" },
+    { empresa: "ILUNION Mantenimiento Integral", especialidad: "Mantenimiento integral multitécnico, climatización, electricidad — suele tener bolsa para perfiles junior", portal: [{label:"Sitio web", url:"https://mantenimiento.ilunion.com/"},{label:"Sedes", url:"https://ilunion.com/es/contacto/sedes/buscador?provincia=80&sector=All"}], email: "", nota: "Contacto vía formulario web (sin email directo publicado); centro especial de empleo, valora positivamente perfiles junior", delegacion: "C/ Motril, Edificio Monte Alayos, 1ª Planta, Pol. Ind. Juncaril, 18220 Albolote (Granada) · Tel. 958 26 02 51" },
+    { empresa: "Eiffage Energía", especialidad: "Infraestructura eléctrica, instalaciones, mantenimiento, renovables — bolsa de aprendices/junior", portal: [{label:"InfoJobs", url:"https://www.infojobs.net/ofertas-trabajo/empresa-eiffage-energia"},{label:"JobToday", url:"https://jobtoday.com/es/trabajos-eiffage/granada"}], email: "", nota: "", delegacion: "Delegación en la provincia (+65 delegaciones a nivel nacional)" },
+    { empresa: "Elecnor", especialidad: "Infraestructuras eléctricas, mantenimiento industrial — programas de incorporación para FP recién titulados", portal: [{label:"Contacto", url:"https://www.grupoelecnor.com/contacto-en"}], email: "", nota: "", delegacion: "Delegación Mantenimiento y Reformas Andalucía Occidental (Aerópolis, Sevilla) — cubre Granada" }
+  ],
+  ofertas: [
+    { puesto: "Ayudante de Camarero/a (Extra) Hotel 4-5*", empresa: "Pacto ETT (hoteles Granada capital)", fecha: "Activa (2026)", requisitos: "Experiencia previa como ayudante de camarero, preferible en hoteles; valorable 2 años en eventos (bodas, bautizos, comuniones); disponibilidad inmediata; salario según convenio hostelería Granada (12-13€/h bruto)", url: "https://jobtoday.com/es/trabajos-camarero-extra/granada", sector: "hotel" },
+    { puesto: "Camarero/a de Pisos Hotel 4* (Extra)", empresa: "Pacto ETT (Granada)", fecha: "Activa (2026)", requisitos: "Extra por eventos/temporada alta, disponibilidad inmediata", url: "https://jobtoday.com/es/trabajo/camarero-a-de-pisos-hotel-4-extra--gbkbl0?locale=es", sector: "hotel" },
+    { puesto: "Camarero/a (varias vacantes)", empresa: "Bares y restaurantes — Granada capital", fecha: "Activas (revisar semanalmente)", requisitos: "Contrato indefinido fijo discontinuo o extra puntual, según oferta", url: "https://www.infojobs.net/ofertas-trabajo/granada/granada/camarero", sector: "hotel" },
+    { puesto: "Electricista / Oficial 2ª", empresa: "Empresas instaladoras — Granada capital y provincia", fecha: "Activa (2026)", requisitos: "FP Grado Medio/Superior en Electricidad o similar; PRL 20h en riesgo eléctrico valorable; poca experiencia aceptada si hay titulación", url: "https://www.infojobs.net/ofertas-trabajo/granada/electricidad", sector: "mantenimiento" },
+    { puesto: "Ayudante de Electricista", empresa: "Instaladoras — Granada", fecha: "Activa (2026)", requisitos: "Interpretar planos, canalizar cableado, montar cuadros y conectar mecanismos; se valora titulación aunque sea sin experiencia", url: "https://es.jooble.org/trabajo-electricista/Granada", sector: "mantenimiento" },
+    { puesto: "Electricista (varias vacantes)", empresa: "Instaladoras y autónomos — Granada provincia", fecha: "Activas (revisar semanalmente)", requisitos: "Ver requisitos por oferta — mayoría piden FP en electricidad, experiencia flexible", url: "https://es.indeed.com/q-electricista-l-granada,-granada-provincia-empleos.html", sector: "mantenimiento" }
+  ]
+};
+
+let DATA = INITIAL_DATA;
+let DATA_META = { generatedAt: null, source: 'embedded' };
+
+// TODO(Ignacio): rellenar con datos reales antes de usar las cartas/emails generados.
+// Los de Antonio eran los suyos (20 años de oficio) — copiarlos tal cual falsearia tu candidatura.
+const ANTONIO = {
+  nombre: "Ignacio Murillo Matilla",
+  telefono: "TODO: tu teléfono de contacto",
+  email: "TODO: tu email de candidaturas",
+  ubicacion: "Granada, España",
+  carnet: "TODO: carnets que tengas (B1, manipulador alimentos, etc.)",
+  perfil: "TODO: cómo te describes — p.ej. 'camarero con experiencia en eventos' / 'técnico electricista junior'",
+  aniosExperiencia: "TODO: años de experiencia reales en camarero y/o electricidad",
+  habilidades: ["TODO: sustituir por tus habilidades reales (hostelería y/o electricidad)"]
+};
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function linkButtons(links) {
+  return links.map(l => `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium bg-slate-800 hover:bg-blue-600 text-slate-200 hover:text-white px-2.5 py-1.5 rounded-md border border-slate-700 hover:border-blue-500 transition-colors mr-1 mb-1">${escapeHtml(l.label)} <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>`).join('');
+}
+
+function offerButtons(matches) {
+  if (!matches || !matches.length) return '';
+  return matches.map(l => `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium bg-amber-500/10 hover:bg-amber-500 text-amber-300 hover:text-slate-900 px-2.5 py-1.5 rounded-md border border-amber-500/40 hover:border-amber-500 transition-colors mr-1 mb-1">${escapeHtml(l.label)} <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>`).join('');
+}
+
+function statusToggle(table, idx, kind) {
+  const key = statusKey(table, idx, kind);
+  return `<button data-key="${key}" onclick="toggleStatus('${key}')" class="status-toggle inline-flex items-center gap-1 text-[11px] font-medium px-1.5 py-1 rounded-md border transition-colors flex-shrink-0" title="Marcar como enviada"></button>`;
+}
+
+function candidaturaButtons(table, idx) {
+  return `<div class="flex flex-col gap-1.5 items-start">
+    <div class="flex items-center gap-1 w-full">
+      <button onclick="openLetter('${table}', ${idx})" class="inline-flex items-center gap-1.5 text-xs font-medium bg-slate-800 hover:bg-amber-500 text-slate-200 hover:text-slate-900 px-2.5 py-1.5 rounded-md border border-slate-700 hover:border-amber-500 transition-colors flex-1">
+        <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        Carta
+      </button>
+      ${statusToggle(table, idx, 'carta')}
+    </div>
+    <div class="flex items-center gap-1 w-full">
+      <button onclick="openEmail('${table}', ${idx})" class="inline-flex items-center gap-1.5 text-xs font-medium bg-slate-800 hover:bg-emerald-500 text-slate-200 hover:text-slate-900 px-2.5 py-1.5 rounded-md border border-slate-700 hover:border-emerald-500 transition-colors flex-1">
+        <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"/></svg>
+        Email
+      </button>
+      ${statusToggle(table, idx, 'email')}
+    </div>
+  </div>`;
+}
+
+function slugify(str) {
+  return String(str)
+    .normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function statusKey(table, idx, kind) {
+  const row = DATA[table] && DATA[table][idx];
+  const identity = table === 'ofertas'
+    ? slugify(`${row ? row.empresa : idx}-${row ? row.puesto : ''}`)
+    : slugify(row ? row.empresa : idx);
+  return `estado_${table}_${identity}_${kind}`;
+}
+
+function isStatusDoneKey(key) {
+  try {
+    return localStorage.getItem(key) === '1';
+  } catch (e) {
+    return false;
+  }
+}
+
+function applyStatusUI(btn, done) {
+  if (done) {
+    btn.innerHTML = '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>Hecho</span>';
+    btn.className = 'status-toggle inline-flex items-center gap-1 text-[11px] font-semibold px-1.5 py-1 rounded-md border transition-colors flex-shrink-0 bg-emerald-500/15 text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/25';
+  } else {
+    btn.innerHTML = '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg><span>Pendiente</span>';
+    btn.className = 'status-toggle inline-flex items-center gap-1 text-[11px] font-medium px-1.5 py-1 rounded-md border transition-colors flex-shrink-0 bg-slate-800 text-slate-500 border-slate-700 hover:text-slate-300 hover:border-slate-600';
+  }
+}
+
+function toggleStatus(key) {
+  const done = !isStatusDoneKey(key);
+  try { localStorage.setItem(key, done ? '1' : '0'); } catch (e) {}
+  document.querySelectorAll('.status-toggle').forEach(btn => {
+    if (btn.dataset.key === key) applyStatusUI(btn, done);
+  });
+  showToast(done ? 'Marcado como enviado ✓' : 'Marcado como pendiente');
+}
+
+function initStatusToggles() {
+  document.querySelectorAll('.status-toggle').forEach(btn => {
+    applyStatusUI(btn, isStatusDoneKey(btn.dataset.key));
+  });
+}
+
+function buildRequisitosResumen(requisitos) {
+  if (!requisitos) return '';
+  return requisitos.length > 140 ? requisitos.slice(0, 140).trim() + '…' : requisitos;
+}
+
+function mencionaCertRegulada(requisitos) {
+  return !!requisitos && /RITE|gases fluorados|frigorista|fr[íi]o industrial|legionella/i.test(requisitos);
+}
+
+function generateCoverLetter({ empresa, sector, puesto, requisitos }) {
+  const saludo = `Estimado equipo de Recursos Humanos de ${empresa},`;
+
+  const intro = puesto
+    ? `Me dirijo a ustedes con el interés de optar a la vacante de "${puesto}" en ${empresa}, cuya oferta he tenido ocasión de consultar recientemente.`
+    : `Me dirijo a ustedes para presentar mi candidatura espontánea a posibles vacantes en ${empresa}.`;
+
+  // TODO(Ignacio): esta trayectoria es un placeholder generico. Sustituir por tu
+  // experiencia real (anos, empresas, tareas concretas) antes de enviar nada.
+  const trayectoria = `Me llamo ${ANTONIO.nombre}, ${ANTONIO.perfil} con ${ANTONIO.aniosExperiencia} de experiencia en ${ANTONIO.habilidades.slice(0, -1).join(', ')} y ${ANTONIO.habilidades.slice(-1)}.`;
+
+  const sectorParrafo = sector === 'hotel'
+    ? `Tengo disponibilidad inmediata para trabajar como extra en servicios de hostelería —eventos, banquetes y refuerzo de sala— y creo que mi perfil encaja con las necesidades puntuales de personal de ${empresa}.`
+    : `Cuento con la titulación en electricidad que suelen exigir estas vacantes junior, y busco una primera/segunda oportunidad para desarrollarme como electricista en un entorno como el de ${empresa}.`;
+
+  const requisitosParrafo = requisitos
+    ? `He revisado con atención los requisitos de la oferta (${buildRequisitosResumen(requisitos)}) y considero que mi perfil responde a lo que buscan.`
+    : '';
+
+  const certParrafo = mencionaCertRegulada(requisitos)
+    ? `Respecto a la certificación regulada que menciona la oferta, indico mi situación real al respecto en el CV adjunto.`
+    : '';
+
+  const cierre = `Soy una persona responsable, puntual y con buena disposición para el trabajo en equipo. Dispongo de carné de conducir ${ANTONIO.carnet}.\n\nQuedo a su disposición para ampliar información en una entrevista y aportar mi candidatura al equipo de ${empresa}.\n\nReciban un cordial saludo,\n\n${ANTONIO.nombre}\n${ANTONIO.telefono}\n${ANTONIO.email}\n${ANTONIO.ubicacion}`;
+
+  const paragraphs = [saludo, intro, trayectoria, sectorParrafo];
+  if (requisitosParrafo) paragraphs.push(requisitosParrafo);
+  if (certParrafo) paragraphs.push(certParrafo);
+  paragraphs.push(cierre);
+  return paragraphs.join('\n\n');
+}
+
+function getRowContext(table, idx) {
+  const row = DATA[table][idx];
+  let empresa, sector, puesto, requisitos, email;
+
+  if (table === 'ofertas') {
+    empresa = row.empresa;
+    sector = row.sector || 'mantenimiento';
+    puesto = row.puesto;
+    requisitos = row.requisitos;
+    email = '';
+  } else {
+    empresa = row.empresa;
+    sector = table === 'hoteles' ? 'hotel' : 'mantenimiento';
+    email = row.email || '';
+    if (row.ofertaMatch && row.ofertaMatch.length) {
+      puesto = row.ofertaMatch[0].puesto;
+      requisitos = row.ofertaMatch[0].requisitos;
+    }
+  }
+  return { empresa, sector, puesto, requisitos, email };
+}
+
+function openLetter(table, idx) {
+  const ctx = getRowContext(table, idx);
+  const text = generateCoverLetter(ctx);
+  document.getElementById('letterModalTitle').textContent = ctx.empresa;
+  document.getElementById('letterModalText').value = text;
+  const modal = document.getElementById('letterModal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
+
+function closeLetter() {
+  const modal = document.getElementById('letterModal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+}
+
+function printLetter() {
+  const empresa = document.getElementById('letterModalTitle').textContent;
+  const bodyText = document.getElementById('letterModalText').value;
+  const paragraphs = bodyText.split('\n\n').map(p => `<p>${escapeHtml(p).replace(/\n/g, '<br>')}</p>`).join('');
+  document.getElementById('printLetterBody').innerHTML = paragraphs;
+  document.getElementById('printLetterDate').textContent = 'Granada, ' + new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+  document.getElementById('printLetterTo').textContent = `A la atención del Departamento de Recursos Humanos — ${empresa}`;
+  document.body.classList.add('printing-letter');
+  window.print();
+}
+
+window.addEventListener('afterprint', () => document.body.classList.remove('printing-letter'));
+
+function generateEmail({ empresa, sector, puesto, requisitos, variant }) {
+  const nombreCorto = ANTONIO.nombre;
+  if (variant === 'oferta' && puesto) {
+    const subject = `Candidatura – ${puesto} – ${nombreCorto}`;
+    const reqLine = requisitos
+      ? ` He visto que la oferta requiere: ${buildRequisitosResumen(requisitos)}; considero que mi experiencia se ajusta a estas necesidades.`
+      : '';
+    const certLine = mencionaCertRegulada(requisitos)
+      ? ` Respecto a la titulación/certificación que menciona la oferta, indico mi situación real en el CV adjunto.`
+      : '';
+    const body = `Buenos días,\n\nMe pongo en contacto con ustedes para presentar mi candidatura a la vacante de "${puesto}" en ${empresa}.\n\nSoy ${nombreCorto}, ${ANTONIO.perfil} con ${ANTONIO.aniosExperiencia} de experiencia en ${ANTONIO.habilidades.slice(0, 3).join(', ')}.${reqLine}${certLine}\n\nAdjunto mi CV y quedo a su disposición para una entrevista cuando les resulte conveniente.\n\nUn cordial saludo,\n${nombreCorto}\n${ANTONIO.telefono}\n${ANTONIO.email}`;
+    return { subject, body };
+  }
+
+  const subject = `Candidatura espontánea – ${sector === 'hotel' ? 'Extra de Camarero' : 'Electricista Junior'} – ${nombreCorto}`;
+  const body = `Buenos días,\n\nMe dirijo a ${empresa} para presentar mi candidatura espontánea, ante la posibilidad de que dispongan de alguna vacante de ${sector === 'hotel' ? 'extra de camarero' : 'electricista junior'} actualmente no publicada.\n\nSoy ${nombreCorto}, ${ANTONIO.perfil} con ${ANTONIO.aniosExperiencia} de experiencia en ${ANTONIO.habilidades.slice(0, -1).join(', ')} y ${ANTONIO.habilidades.slice(-1)}.\n\nAdjunto mi CV por si encajara con futuras necesidades de su equipo, y quedo a su disposición para cualquier consulta.\n\nUn cordial saludo,\n${nombreCorto}\n${ANTONIO.telefono}\n${ANTONIO.email}`;
+  return { subject, body };
+}
+
+let currentEmailCtx = null;
+
+function renderEmailVariant(variant) {
+  if (!currentEmailCtx) return;
+  const hasOferta = !!currentEmailCtx.puesto;
+  const useVariant = variant === 'oferta' && !hasOferta ? 'espontanea' : variant;
+  const { subject, body } = generateEmail({ ...currentEmailCtx, variant: useVariant });
+  document.getElementById('emailModalSubject').value = subject;
+  document.getElementById('emailModalBody').value = body;
+  document.querySelectorAll('.email-variant-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.variant === useVariant);
+  });
+  const ofertaBtn = document.querySelector('.email-variant-btn[data-variant="oferta"]');
+  ofertaBtn.disabled = !hasOferta;
+  ofertaBtn.classList.toggle('opacity-40', !hasOferta);
+  ofertaBtn.classList.toggle('cursor-not-allowed', !hasOferta);
+  document.getElementById('emailVariantHint').textContent = hasOferta
+    ? (useVariant === 'oferta' ? `Referencia la vacante: "${currentEmailCtx.puesto}"` : 'Candidatura general, sin referenciar la vacante detectada.')
+    : 'No hay oferta activa detectada para esta empresa — solo candidatura espontánea.';
+  updateMailtoLink();
+}
+
+function updateMailtoLink() {
+  const subject = document.getElementById('emailModalSubject').value;
+  const body = document.getElementById('emailModalBody').value;
+  const to = currentEmailCtx && currentEmailCtx.email ? currentEmailCtx.email : '';
+  const link = document.getElementById('emailModalMailto');
+  link.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+function openEmail(table, idx) {
+  currentEmailCtx = getRowContext(table, idx);
+  document.getElementById('emailModalTitle').textContent = currentEmailCtx.empresa;
+  const defaultVariant = currentEmailCtx.puesto ? 'oferta' : 'espontanea';
+  renderEmailVariant(defaultVariant);
+  const modal = document.getElementById('emailModal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
+
+function closeEmail() {
+  const modal = document.getElementById('emailModal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+}
+
+function emailCell(email, nota) {
+  if (!email) return `<span class="text-slate-600">—${nota ? ' <span class="text-slate-500 text-xs">'+escapeHtml(nota)+'</span>' : ''}</span>`;
+  return `<div class="flex items-center gap-2">
+    <span class="text-slate-200">${escapeHtml(email)}</span>
+    <button class="copy-btn text-slate-400 hover:text-amber-400 transition-colors" data-copy="${escapeHtml(email)}" title="Copiar email">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+    </button>
+  </div>${nota ? '<div class="text-xs text-slate-500 mt-0.5">'+escapeHtml(nota)+'</div>' : ''}`;
+}
+
+function renderHoteles() {
+  const tbody = document.querySelector('#table-hoteles tbody');
+  tbody.innerHTML = DATA.hoteles.map((r, i) => `
+    <tr class="hover:bg-slate-900/60 transition-colors">
+      <td class="px-4 py-3 font-medium text-white align-top">${escapeHtml(r.empresa)}</td>
+      <td class="px-4 py-3 text-slate-300 align-top">${escapeHtml(r.hoteles)}</td>
+      <td class="px-4 py-3 align-top">${linkButtons(r.canal)}${offerButtons(r.ofertaMatch)}</td>
+      <td class="px-4 py-3 align-top">${candidaturaButtons('hoteles', i)}</td>
+      <td class="px-4 py-3 align-top">${emailCell(r.email, r.nota)}</td>
+      <td class="px-4 py-3 text-slate-400 align-top">${escapeHtml(r.contacto)}</td>
+    </tr>`).join('');
+}
+
+function renderMantenimiento() {
+  const tbody = document.querySelector('#table-mantenimiento tbody');
+  tbody.innerHTML = DATA.mantenimiento.map((r, i) => `
+    <tr class="hover:bg-slate-900/60 transition-colors">
+      <td class="px-4 py-3 font-medium text-white align-top">${escapeHtml(r.empresa)}</td>
+      <td class="px-4 py-3 text-slate-300 align-top">${escapeHtml(r.especialidad)}</td>
+      <td class="px-4 py-3 align-top">${linkButtons(r.portal)}${offerButtons(r.ofertaMatch)}</td>
+      <td class="px-4 py-3 align-top">${candidaturaButtons('mantenimiento', i)}</td>
+      <td class="px-4 py-3 align-top">${emailCell(r.email, r.nota)}</td>
+      <td class="px-4 py-3 text-slate-400 align-top">${escapeHtml(r.delegacion)}</td>
+    </tr>`).join('');
+}
+
+function renderOfertas() {
+  const tbody = document.querySelector('#table-ofertas tbody');
+  tbody.innerHTML = DATA.ofertas.map((r, i) => `
+    <tr class="hover:bg-slate-900/60 transition-colors">
+      <td class="px-4 py-3 font-medium text-white align-top">${escapeHtml(r.puesto)}</td>
+      <td class="px-4 py-3 text-slate-300 align-top">${escapeHtml(r.empresa)}</td>
+      <td class="px-4 py-3 align-top"><span class="inline-block text-xs bg-amber-500/15 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded-full whitespace-nowrap">${escapeHtml(r.fecha)}</span></td>
+      <td class="px-4 py-3 text-slate-400 align-top max-w-md">${escapeHtml(r.requisitos)}</td>
+      <td class="px-4 py-3 align-top">${candidaturaButtons('ofertas', i)}</td>
+      <td class="px-4 py-3 align-top">${linkButtons([{label:'Ver Oferta', url: r.url}])}</td>
+    </tr>`).join('');
+}
+
+function renderHotelesCards() {
+  const container = document.getElementById('cards-hoteles');
+  container.innerHTML = DATA.hoteles.map((r, i) => `
+    <div class="card-item bg-slate-900 border border-slate-800 rounded-xl p-4">
+      <h3 class="font-semibold text-white text-sm">${escapeHtml(r.empresa)}</h3>
+      <p class="text-xs text-slate-400 mt-1 mb-3">${escapeHtml(r.hoteles)}</p>
+      <div class="flex flex-wrap gap-1 mb-3">${linkButtons(r.canal)}${offerButtons(r.ofertaMatch)}</div>
+      <div class="mb-3">${candidaturaButtons('hoteles', i)}</div>
+      <div class="text-xs mb-2">${emailCell(r.email, r.nota)}</div>
+      <div class="text-xs text-slate-500 pt-2 border-t border-slate-800">${escapeHtml(r.contacto)}</div>
+    </div>`).join('');
+}
+
+function renderMantenimientoCards() {
+  const container = document.getElementById('cards-mantenimiento');
+  container.innerHTML = DATA.mantenimiento.map((r, i) => `
+    <div class="card-item bg-slate-900 border border-slate-800 rounded-xl p-4">
+      <h3 class="font-semibold text-white text-sm">${escapeHtml(r.empresa)}</h3>
+      <p class="text-xs text-slate-400 mt-1 mb-3">${escapeHtml(r.especialidad)}</p>
+      <div class="flex flex-wrap gap-1 mb-3">${linkButtons(r.portal)}${offerButtons(r.ofertaMatch)}</div>
+      <div class="mb-3">${candidaturaButtons('mantenimiento', i)}</div>
+      <div class="text-xs mb-2">${emailCell(r.email, r.nota)}</div>
+      <div class="text-xs text-slate-500 pt-2 border-t border-slate-800">${escapeHtml(r.delegacion)}</div>
+    </div>`).join('');
+}
+
+function renderOfertasCards() {
+  const container = document.getElementById('cards-ofertas');
+  container.innerHTML = DATA.ofertas.map((r, i) => `
+    <div class="card-item bg-slate-900 border border-slate-800 rounded-xl p-4">
+      <div class="flex items-start justify-between gap-2 mb-1">
+        <h3 class="font-semibold text-white text-sm">${escapeHtml(r.puesto)}</h3>
+        <span class="inline-block text-xs bg-amber-500/15 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded-full whitespace-nowrap flex-shrink-0">${escapeHtml(r.fecha)}</span>
+      </div>
+      <p class="text-xs text-slate-400 mb-2">${escapeHtml(r.empresa)}</p>
+      <p class="text-xs text-slate-500 mb-3">${escapeHtml(r.requisitos)}</p>
+      <div class="mb-3">${candidaturaButtons('ofertas', i)}</div>
+      <div class="flex flex-wrap gap-1">${linkButtons([{label:'Ver Oferta', url: r.url}])}</div>
+    </div>`).join('');
+}
+
+function updateMetrics() {
+  document.getElementById('metricHoteles').textContent = DATA.hoteles.length;
+  document.getElementById('metricContratistas').textContent = DATA.mantenimiento.length;
+  document.getElementById('metricVacantes').textContent = DATA.ofertas.length;
+}
+
+function renderAll() {
+  renderHoteles();
+  renderMantenimiento();
+  renderOfertas();
+  renderHotelesCards();
+  renderMantenimientoCards();
+  renderOfertasCards();
+  updateMetrics();
+  attachCopyHandlers();
+  initStatusToggles();
+}
+
+function updateLastUpdated() {
+  const el = document.getElementById('lastUpdated');
+  if (DATA_META && DATA_META.generatedAt) {
+    const d = new Date(DATA_META.generatedAt);
+    const formatted = isNaN(d) ? DATA_META.generatedAt : d.toLocaleString('es-ES', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    el.textContent = `Última actualización: ${formatted}`;
+  } else {
+    el.textContent = 'Datos incluidos en el archivo (sin conexión a servidor)';
+  }
+}
+
+async function loadData(interactive) {
+  const btn = document.getElementById('refreshBtn');
+  const icon = document.getElementById('refreshIcon');
+  if (interactive) {
+    btn.disabled = true;
+    icon.classList.add('animate-spin');
+  }
+  try {
+    const res = await fetch('data.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const json = await res.json();
+    if (!json || !json.hoteles || !json.mantenimiento || !json.ofertas) throw new Error('data.json con formato inesperado');
+    DATA = json;
+    DATA_META = json.meta || {};
+    renderAll();
+    updateLastUpdated();
+    if (interactive) showToast('Ofertas actualizadas desde data.json');
+    return true;
+  } catch (e) {
+    if (interactive) showToast('No se pudo conectar con data.json — mostrando última versión disponible');
+    return false;
+  } finally {
+    if (interactive) {
+      btn.disabled = false;
+      icon.classList.remove('animate-spin');
+    }
+  }
+}
+
+function setupRefreshButton() {
+  document.getElementById('refreshBtn').addEventListener('click', () => loadData(true));
+}
+
+function attachCopyHandlers() {
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const text = btn.getAttribute('data-copy');
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      showToast('Email copiado: ' + text);
+    });
+  });
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.remove('opacity-0');
+  toast.classList.add('opacity-100');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => {
+    toast.classList.remove('opacity-100');
+    toast.classList.add('opacity-0');
+  }, 1800);
+}
+
+function setupLetterModal() {
+  document.getElementById('letterModalCloseX').addEventListener('click', closeLetter);
+  document.getElementById('letterModalCloseBtn').addEventListener('click', closeLetter);
+  document.getElementById('letterModal').addEventListener('click', (e) => {
+    if (e.target.id === 'letterModal') closeLetter();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLetter();
+  });
+  document.getElementById('letterModalCopy').addEventListener('click', async () => {
+    const text = document.getElementById('letterModalText').value;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (e) {
+      const ta = document.getElementById('letterModalText');
+      ta.select();
+      document.execCommand('copy');
+    }
+    showToast('Carta de presentación copiada al portapapeles');
+  });
+  document.getElementById('letterModalPrint').addEventListener('click', printLetter);
+}
+
+async function copyToClipboard(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+  }
+}
+
+function setupEmailModal() {
+  document.getElementById('emailModalCloseX').addEventListener('click', closeEmail);
+  document.getElementById('emailModalCloseBtn').addEventListener('click', closeEmail);
+  document.getElementById('emailModal').addEventListener('click', (e) => {
+    if (e.target.id === 'emailModal') closeEmail();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeEmail();
+  });
+  document.querySelectorAll('.email-variant-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.disabled) return;
+      renderEmailVariant(btn.dataset.variant);
+    });
+  });
+  document.getElementById('emailModalSubject').addEventListener('input', updateMailtoLink);
+  document.getElementById('emailModalBody').addEventListener('input', updateMailtoLink);
+  document.getElementById('emailModalCopySubject').addEventListener('click', async () => {
+    await copyToClipboard(document.getElementById('emailModalSubject').value);
+    showToast('Asunto copiado al portapapeles');
+  });
+  document.getElementById('emailModalCopyBody').addEventListener('click', async () => {
+    await copyToClipboard(document.getElementById('emailModalBody').value);
+    showToast('Cuerpo del email copiado al portapapeles');
+  });
+}
+
+function setupSearch() {
+  const input = document.getElementById('globalSearch');
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    let anyVisible = false;
+    document.querySelectorAll('table tbody tr, .card-item').forEach(el => {
+      const match = el.textContent.toLowerCase().includes(q);
+      el.classList.toggle('hidden-row', !match);
+      if (match) anyVisible = true;
+    });
+    document.getElementById('noResults').classList.toggle('hidden', anyVisible || q === '');
+    if (q === '') document.getElementById('noResults').classList.add('hidden');
+  });
+}
+
+function setupSort() {
+  document.querySelectorAll('th.sortable').forEach(th => {
+    th.addEventListener('click', () => {
+      const table = th.closest('table');
+      const tbody = table.querySelector('tbody');
+      const headers = Array.from(th.parentElement.children);
+      const colIndex = headers.indexOf(th);
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+      const asc = th.dataset.sortDir !== 'asc';
+      headers.forEach(h => { h.dataset.sortDir = ''; const a = h.querySelector('.sort-arrow'); if (a) a.textContent = '↕'; });
+      th.dataset.sortDir = asc ? 'asc' : 'desc';
+      const arrow = th.querySelector('.sort-arrow');
+      if (arrow) arrow.textContent = asc ? '↑' : '↓';
+      rows.sort((a, b) => {
+        const av = a.children[colIndex].textContent.trim().toLowerCase();
+        const bv = b.children[colIndex].textContent.trim().toLowerCase();
+        return asc ? av.localeCompare(bv, 'es') : bv.localeCompare(av, 'es');
+      });
+      rows.forEach(r => tbody.appendChild(r));
+    });
+  });
+}
+
+renderAll();
+updateLastUpdated();
+setupSearch();
+setupSort();
+setupLetterModal();
+setupEmailModal();
+setupRefreshButton();
+loadData(false);
+</script>
+</body>
+</html>
